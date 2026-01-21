@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+    <meta charset="UTF-8">
+    <title>Tic Tac Toe Online</title>
+    <link rel="stylesheet" href="style.css">
+</head>
+<body>
+
+<div class="game-container">
+    <h1>🎮 Tic Tac Toe Online</h1>
+
+    <p id="status">Belum masuk room</p>
+
+    <!-- ROOM CONTROL -->
+    <input id="roomInput" placeholder="Masukkan Kode Room" />
+    <button onclick="createRoom()">➕ Buat Room</button>
+    <button onclick="joinRoom()">🔗 Gabung Room</button>
+
+    <!-- BOARD -->
+    <div class="board">
+        <div class="cell" onclick="play(this,0)"></div>
+        <div class="cell" onclick="play(this,1)"></div>
+        <div class="cell" onclick="play(this,2)"></div>
+        <div class="cell" onclick="play(this,3)"></div>
+        <div class="cell" onclick="play(this,4)"></div>
+        <div class="cell" onclick="play(this,5)"></div>
+        <div class="cell" onclick="play(this,6)"></div>
+        <div class="cell" onclick="play(this,7)"></div>
+        <div class="cell" onclick="play(this,8)"></div>
+    </div>
+</div>
+
+<!-- FIREBASE -->
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-app-compat.js"></script>
+<script src="https://www.gstatic.com/firebasejs/9.23.0/firebase-database-compat.js"></script>
+
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyBKULWoW-vMIXPkvtKMh3hsX837csUMwVQ",
+    authDomain: "game-xox-onlinr.firebaseapp.com",
+    databaseURL: "game-xox-onlinr.firebaseapp.com",
+    projectId: "game-xox-onlinr",
+    storageBucket: "game-xox-onlinr.firebasestorage.app",
+    messagingSenderId: "31998150382",
+    appId: "1:31998150382:web:a968d9f10873795a2055ff"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+  const database = firebase.database();
+</script>
+
+<!-- GAME SCRIPT -->
+<script src="script.js"></script>
+
+</body>
+</html>
